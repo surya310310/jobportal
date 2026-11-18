@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Jobs</h3>
+    {% if user.is_authenticated and user.role == 'recruiter' %}
+        <a href="{% url 'job_create' %}" class="btn btn-success">+ Post a Job</a>
+    {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Job title or company">
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="location" value="{{ location }}" class="form-control" placeholder="Location">
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+{% for job in jobs %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ job.title }}</h5>
+        <h6 class="card-subtitle text-muted mb-2">{{ job.company }} | {{ job.location }}</h6>
+        <p class="mb-1">{{ job.get_job_type_display }} {% if job.salary %}| {{ job.salary }}{% endif %}</p>
+        <a href="{% url 'job_detail' job.pk %}" class="btn btn-outline-primary btn-sm">View Details</a>
+    </div>
+</div>
+{% empty %}
+<p>No jobs found.</p>
+{% endfor %}
+{% endblock %}
