@@ -11,6 +11,9 @@
     <div class="container">
         <a class="navbar-brand" href="{% url 'home' %}">Job Portal</a>
         <a class="nav-link text-white me-auto" href="{% url 'job_list' %}">Jobs</a>
+        {% if user.is_authenticated and user.role == 'job_seeker' %}
+            <a class="nav-link text-white" href="{% url 'my_applications' %}">My Applications</a>
+        {% endif %}
         <div class="ms-auto d-flex align-items-center gap-2">
             {% if user.is_authenticated %}
                 <span class="text-white">Hi, {{ user.username }} ({{ user.role }})</span>
@@ -27,6 +30,11 @@
 </nav>
 
 <div class="container mt-4">
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
     {% block content %}{% endblock %}
 </div>
 </body>

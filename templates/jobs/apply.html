@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="col-md-6 mx-auto">
+    <h3>Apply: {{ job.title }}</h3>
+    <p class="text-muted">{{ job.company }} | {{ job.location }}</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary">Submit Application</button>
+        <a href="{% url 'job_detail' job.pk %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

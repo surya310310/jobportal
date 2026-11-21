@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>My Applications</h3>
+<table class="table">
+    <thead>
+        <tr><th>Job</th><th>Company</th><th>Applied On</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for app in applications %}
+        <tr>
+            <td><a href="{% url 'job_detail' app.job.pk %}">{{ app.job.title }}</a></td>
+            <td>{{ app.job.company }}</td>
+            <td>{{ app.applied_at|date:"d M Y" }}</td>
+            <td><span class="badge bg-secondary">{{ app.get_status_display }}</span></td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4">You have not applied for any jobs yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,8 +1,9 @@
+from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
-from accounts.decorators import recruiter_required
-from .forms import JobForm
-from .models import Job
+from accounts.decorators import recruiter_required, seeker_required
+from .forms import JobForm, ApplicationForm
+from .models import Job, Application
 
 
 def job_list(request):
@@ -49,3 +50,44 @@ def job_delete(request, pk):
         job.delete()
         return redirect('job_list')
     return render(request, 'jobs/job_confirm_delete.html', {'job': job})
+
+@seeker_required
+def apply_job(request, pk):
+    job = get_object_or_404(Job, pk=pk)
+    if Application.objects.filter(job=job, applicant=request.user).exists():
+        messages.warning(request, 'You have already applied for this job.')
+        return redirect('job_detail', pk=job.pk)
+    form = ApplicationForm(request.POST or None, request.FILES or None)
+    if form.is_valid():
+        application = form.save(commit=False)
+        application.job = job
+        application.applicant = request.user
+        application.save()
+        messages.success(request, 'Your application has been submitted successfully!')
+        return redirect('my_applications')
+    return render(request, 'jobs/apply.html', {'form': form, 'job': job})
+
+
+@seeker_required
+def my_applications(request):
+    applications = Application.objects.filter(applicant=request.user).select_related('job')
+    return render(request, 'jobs/my_applications.html', {'applications': applications})
+
+
+@recruiter_required
+def job_applicants(request, pk):
+    job = get_object_or_404(Job, pk=pk, posted_by=request.user)
+    applications = job.applications.select_related('applicant')
+    return render(request, 'jobs/job_applicants.html', {'job': job, 'applications': applications})
+
+
+@recruiter_required
+def update_status(request, pk):
+    application = get_object_or_404(Application, pk=pk, job__posted_by=request.user)
+    if request.method == 'POST':
+        status = request.POST.get('status')
+        if status in dict(Application.STATUS_CHOICES):
+            application.status = status
+            application.save()
+            messages.success(request, 'Application status updated.')
+    return redirect('job_applicants', pk=application.job.pk)
