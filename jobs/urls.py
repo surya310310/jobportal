@@ -11,4 +11,5 @@ urlpatterns = [
     path('my-applications/', views.my_applications, name='my_applications'),
     path('<int:pk>/applicants/', views.job_applicants, name='job_applicants'),
     path('application/<int:pk>/status/', views.update_status, name='update_status'),
+    path('dashboard/', views.recruiter_dashboard, name='recruiter_dashboard'),
 ]

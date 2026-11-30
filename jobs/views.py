@@ -4,6 +4,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from accounts.decorators import recruiter_required, seeker_required
 from .forms import JobForm, ApplicationForm
 from .models import Job, Application
+from django.db.models import Count
+from django.core.paginator import Paginator
 
 
 def job_list(request):
@@ -14,7 +16,9 @@ def job_list(request):
         jobs = jobs.filter(Q(title__icontains=q) | Q(company__icontains=q))
     if location:
         jobs = jobs.filter(location__icontains=location)
-    return render(request, 'jobs/job_list.html', {'jobs': jobs, 'q': q, 'location': location})
+    paginator = Paginator(jobs, 5)
+    page_obj = paginator.get_page(request.GET.get('page'))
+    return render(request, 'jobs/job_list.html', {'page_obj': page_obj, 'q': q, 'location': location})
 
 
 def job_detail(request, pk):
@@ -91,3 +95,9 @@ def update_status(request, pk):
             application.save()
             messages.success(request, 'Application status updated.')
     return redirect('job_applicants', pk=application.job.pk)
+
+
+@recruiter_required
+def recruiter_dashboard(request):
+    jobs = Job.objects.filter(posted_by=request.user).annotate(applicant_count=Count('applications'))
+    return render(request, 'jobs/recruiter_dashboard.html', {'jobs': jobs})

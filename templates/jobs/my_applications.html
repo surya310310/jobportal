@@ -11,7 +11,11 @@
             <td><a href="{% url 'job_detail' app.job.pk %}">{{ app.job.title }}</a></td>
             <td>{{ app.job.company }}</td>
             <td>{{ app.applied_at|date:"d M Y" }}</td>
-            <td><span class="badge bg-secondary">{{ app.get_status_display }}</span></td>
+            <td>
+                <span class="badge {% if app.status == 'shortlisted' %}bg-success{% elif app.status == 'rejected' %}bg-danger{% else %}bg-secondary{% endif %}">
+                    {{ app.get_status_display }}
+                </span>
+            </td>
         </tr>
     {% empty %}
         <tr><td colspan="4">You have not applied for any jobs yet.</td></tr>

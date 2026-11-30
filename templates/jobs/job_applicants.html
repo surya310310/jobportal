@@ -11,7 +11,11 @@
             <td>{{ app.applicant.username }}</td>
             <td>{{ app.applicant.email }}</td>
             <td><a href="{{ app.resume.url }}" target="_blank">View PDF</a></td>
-            <td>{{ app.get_status_display }}</td>
+            <td>
+                <span class="badge {% if app.status == 'shortlisted' %}bg-success{% elif app.status == 'rejected' %}bg-danger{% else %}bg-secondary{% endif %}">
+                    {{ app.get_status_display }}
+                </span>
+            </td>
             <td>
                 <form method="post" action="{% url 'update_status' app.pk %}" class="d-flex gap-2">
                     {% csrf_token %}
