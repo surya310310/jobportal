@@ -1,14 +1,15 @@
 from django import forms
+from accounts.forms import StyledFormMixin
 from .models import Job, Application
 
 
-class JobForm(forms.ModelForm):
+class JobForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Job
         fields = ('title', 'company', 'location', 'salary', 'job_type', 'description')
 
 
-class ApplicationForm(forms.ModelForm):
+class ApplicationForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Application
         fields = ('resume', 'cover_letter')

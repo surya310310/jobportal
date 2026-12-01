@@ -1,11 +1,14 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="col-md-5 mx-auto">
-    <h3>Login</h3>
+<div class="col-md-5 mx-auto form-card">
+    <h3 class="mb-4">Login</h3>
     <form method="post">
         {% csrf_token %}
-        {{ form.as_p }}
-        <button class="btn btn-primary">Login</button>
+        {% include 'includes/form_fields.html' %}
+        <button class="btn btn-primary w-100">Login</button>
     </form>
+    <p class="text-center text-muted mt-3 mb-0">
+        New here? <a href="{% url 'register' %}">Create an account</a>
+    </p>
 </div>
 {% endblock %}

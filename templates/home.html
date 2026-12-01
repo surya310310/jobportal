@@ -1,5 +1,30 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Welcome to Job Portal</h2>
-<p>Find your next job or hire the right candidate.</p>
+<div class="hero text-center">
+    <h1 class="fw-bold display-5">Find Your Dream Job</h1>
+    <p class="lead mb-4">Search jobs, apply in one click, and track your applications.</p>
+    <form action="{% url 'job_list' %}" method="get" class="row g-2 justify-content-center">
+        <div class="col-md-4"><input type="text" name="q" class="form-control form-control-lg" placeholder="Job title or company"></div>
+        <div class="col-md-3"><input type="text" name="location" class="form-control form-control-lg" placeholder="Location"></div>
+        <div class="col-md-2"><button class="btn btn-light btn-lg w-100">Search</button></div>
+    </form>
+</div>
+
+<div class="row text-center mt-5 g-4">
+    <div class="col-md-4">
+        <i class="bi bi-search fs-1 text-primary"></i>
+        <h5 class="mt-2">Search Jobs</h5>
+        <p class="text-muted">Filter by title, company and location.</p>
+    </div>
+    <div class="col-md-4">
+        <i class="bi bi-file-earmark-arrow-up fs-1 text-primary"></i>
+        <h5 class="mt-2">Apply Easily</h5>
+        <p class="text-muted">Upload your resume and apply in seconds.</p>
+    </div>
+    <div class="col-md-4">
+        <i class="bi bi-graph-up-arrow fs-1 text-primary"></i>
+        <h5 class="mt-2">Track Status</h5>
+        <p class="text-muted">See if you are shortlisted or rejected.</p>
+    </div>
+</div>
 {% endblock %}
